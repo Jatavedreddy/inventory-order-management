@@ -5,106 +5,349 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cloud-Native Inventory & Order Management System</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-body: #0f1117;
+            --bg-card: #1a1f2e;
+            --bg-input: #141825;
+            --bg-output: #0d0f15;
+            --text-main: #e2e8f0;
+            --text-muted: #8892a4;
+            --accent-teal: #38bdf8;
+            --accent-green: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-red: #f87171;
+            --border-subtle: #2a3042;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
+            background: var(--bg-body);
+            color: var(--text-main);
         }
 
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: linear-gradient(135deg, #141825 0%, #1a1f35 100%);
             padding: 4rem 2rem;
             border-radius: 0 0 2rem 2rem;
             margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero h1 {
+            color: #fff;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+        }
+
+        .hero .badge {
+            background: var(--bg-card) !important;
+            color: var(--accent-teal) !important;
+            border: 1px solid var(--border-subtle);
         }
 
         .card {
-            border: none;
+            border: 1px solid var(--border-subtle);
             border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: transform 0.2s;
+            background: var(--bg-card);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .output-box {
+            background: var(--bg-output);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.5rem;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .form-control {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .form-control:focus {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            color: #fff;
+        }
+
+        .text-teal {
+            color: var(--accent-teal) !important;
+        }
+
+        .text-emerald {
+            color: var(--accent-green) !important;
+        }
+
+        .text-amber {
+            color: var(--accent-amber) !important;
+        }
+
+        .btn-outline-teal {
+            color: var(--accent-teal);
+            border-color: var(--accent-teal);
+        }
+
+        .btn-outline-teal:hover {
+            background: var(--accent-teal);
+            color: #0f1117;
+        }
+
+        .btn-outline-emerald {
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .btn-outline-emerald:hover {
+            background: var(--accent-green);
+            color: #0f1117;
+        }
+
+        .btn-outline-amber {
+            color: var(--accent-amber);
+            border-color: var(--accent-amber);
+        }
+
+        .btn-outline-amber:hover {
+            background: var(--accent-amber);
+            color: #0f1117;
+        }
+
+        .btn-outline-red {
+            color: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .btn-outline-red:hover {
+            background: var(--accent-red);
+            color: #0f1117;
+        }
+
+        .badge-teal {
+            background: rgba(56, 189, 248, 0.15) !important;
+            color: var(--accent-teal) !important;
+        }
+
+        .badge-emerald {
+            background: rgba(52, 211, 153, 0.15) !important;
+            color: var(--accent-green) !important;
+        }
+
+        .badge-amber {
+            background: rgba(251, 191, 36, 0.15) !important;
+            color: var(--accent-amber) !important;
+        }
+
+        .badge-red {
+            background: rgba(248, 113, 113, 0.15) !important;
+            color: var(--accent-red) !important;
+        }
+
+        .badge-info-dark {
+            background: rgba(56, 189, 248, 0.1) !important;
+            color: var(--accent-teal) !important;
+        }
+
+        .border-top {
+            border-color: var(--border-subtle) !important;
+        }
+
+        .card-sql {
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .card-nosql {
+            border-color: rgba(52, 211, 153, 0.2);
+        }
+
+        .card-users {
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .card-products {
+            border-color: rgba(52, 211, 153, 0.2);
+        }
+
+        .card-orders {
+            border-color: rgba(251, 191, 36, 0.2);
+        }
+
+        pre {
+            color: var(--text-main);
         }
     </style>
 </head>
 
 <body>
-
-    <div class="hero text-center shadow-lg">
+    <!-- Hero -->
+    <div class="hero text-center">
         <h1 class="display-4 fw-bold mb-4">Inventory & Order Management</h1>
         <p class="lead mb-4">In this project we can access mysql and also nosql databases</p>
         <div class="row justify-content-center gap-3">
-            <div class="col-auto">
-                <span class="badge bg-light text-dark fs-6 px-3 py-2 rounded-pill">MySQL (Relational)</span>
-            </div>
-            <div class="col-auto">
-                <span class="badge bg-light text-dark fs-6 px-3 py-2 rounded-pill">MongoDB (NoSQL)</span>
-            </div>
+            <div class="col-auto"><span class="badge fs-6 px-3 py-2 rounded-pill">MySQL (Relational)</span></div>
+            <div class="col-auto"><span class="badge fs-6 px-3 py-2 rounded-pill">MongoDB (NoSQL)</span></div>
         </div>
     </div>
 
+    <!-- Data Panels -->
     <div class="container mb-5">
-        <div class="row align-items-center mb-4">
-            <div class="col-md-6">
-                <h2 class="fw-bold">Database Architecture</h2>
-            </div>
-            <div class="col-md-6 text-md-end text-muted">
-                <em>if asked sql the data should be coming from rows and columns and if asked nosql the data should be
-                    coming from documents .</em>
-            </div>
-        </div>
+        <h2 class="fw-bold mb-4 section-title">Database Architecture</h2>
 
         <div class="row g-4">
-            <!-- MySQL Section -->
+            <!-- SQL Panel -->
             <div class="col-lg-6">
-                <div class="card h-100 p-4 bg-white">
+                <div class="card h-100 p-4 card-sql">
                     <div class="d-flex align-items-center mb-3">
                         <img src="https://img.icons8.com/color/48/000000/mysql-logo.png" alt="MySQL" class="me-3">
-                        <h3 class="m-0 text-primary fw-bold">SQL Data (MySQL)</h3>
+                        <h3 class="m-0 text-teal fw-bold">SQL Data (MySQL)</h3>
                     </div>
-                    <p class="text-secondary">Core business entities stored in relational tables with strict schemas and
-                        foreign keys.</p>
+                    <p style="color:var(--text-muted);">Core business entities stored in relational tables with strict
+                        schemas and foreign keys.</p>
                     <div class="d-grid gap-2">
-                        <button class="btn btn-outline-primary fw-semibold"
-                            onclick="fetchData('/api/users', 'sql-results')">Fetch Users</button>
-                        <button class="btn btn-outline-primary fw-semibold"
-                            onclick="fetchData('/api/products', 'sql-results')">Fetch Products</button>
-                        <button class="btn btn-outline-primary fw-semibold"
-                            onclick="fetchData('/api/orders', 'sql-results')">Fetch Orders</button>
+                        <button class="btn btn-outline-teal fw-semibold"
+                            onclick="fetchData('/api/users','sql-results')">Fetch Users</button>
+                        <button class="btn btn-outline-teal fw-semibold"
+                            onclick="fetchData('/api/products','sql-results')">Fetch Products</button>
+                        <button class="btn btn-outline-teal fw-semibold"
+                            onclick="fetchData('/api/orders','sql-results')">Fetch Orders</button>
                     </div>
-                    <div class="mt-4 bg-light p-3 rounded"
-                        style="min-height: 150px; max-height: 300px; overflow-y: auto;">
-                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">Output (Rows & Columns View)</h6>
-                        <pre id="sql-results" class="m-0" style="font-size: 0.85rem;"></pre>
+                    <div class="mt-4 output-box p-3">
+                        <h6 class="text-uppercase fw-bold mb-2 small" style="color:var(--text-muted);">Output (Rows &
+                            Columns View)</h6>
+                        <pre id="sql-results" class="m-0" style="font-size:0.85rem;color:var(--accent-teal);"></pre>
                     </div>
                 </div>
             </div>
 
-            <!-- MongoDB Section -->
+            <!-- NoSQL Panel -->
             <div class="col-lg-6">
-                <div class="card h-100 p-4 bg-white">
+                <div class="card h-100 p-4 card-nosql">
                     <div class="d-flex align-items-center mb-3">
                         <img src="https://img.icons8.com/color/48/000000/mongodb.png" alt="MongoDB" class="me-3">
-                        <h3 class="m-0 text-success fw-bold">NoSQL Data (MongoDB)</h3>
+                        <h3 class="m-0 text-emerald fw-bold">NoSQL Data (MongoDB)</h3>
                     </div>
-                    <p class="text-secondary">Unstructured activity logs stored as flexible JSON-like documents without
-                        strict schemas.</p>
+                    <p style="color:var(--text-muted);">Unstructured activity logs stored as flexible JSON-like
+                        documents without strict schemas.</p>
                     <div class="d-grid gap-2">
-                        <button class="btn btn-outline-success fw-semibold"
-                            onclick="fetchData('/api/logs', 'nosql-results')">Fetch Activity Logs</button>
+                        <button class="btn btn-outline-emerald fw-semibold"
+                            onclick="fetchData('/api/logs','nosql-results')">Fetch Activity Logs</button>
                     </div>
-                    <div class="mt-4 bg-light p-3 rounded"
-                        style="min-height: 150px; max-height: 300px; overflow-y: auto;">
-                        <h6 class="text-uppercase text-muted fw-bold mb-2 small">Output (Document / JSON View)</h6>
-                        <pre id="nosql-results" class="m-0" style="font-size: 0.85rem; color: #198754;"></pre>
+                    <div class="mt-4 output-box p-3">
+                        <h6 class="text-uppercase fw-bold mb-2 small" style="color:var(--text-muted);">Output (Document
+                            / JSON View)</h6>
+                        <pre id="nosql-results" class="m-0" style="font-size:0.85rem;color:var(--accent-green);"></pre>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CRUD Section -->
+    <div class="container mb-5">
+        <h3 class="fw-bold mb-4 text-center section-title">📝 Interactive CRUD Operations</h3>
+        <p class="text-center mb-4" style="color:var(--text-muted);">Test Create, Update, and Delete across entities.
+            Watch MySQL update, and MongoDB write action logs automatically!</p>
+        <div id="crudFeedback" class="mb-4 text-center fw-bold rounded" style="display:none;"></div>
+
+        <div class="row g-4">
+            <!-- Users -->
+            <div class="col-md-4">
+                <div class="card p-3 h-100 card-users">
+                    <h5 class="fw-bold text-teal mb-3">Users</h5>
+                    <form onsubmit="crudAction(event,'/api/users','POST',['username','email'])" class="mb-4">
+                        <span class="badge badge-teal mb-2">CREATE</span>
+                        <input type="text" class="form-control form-control-sm mb-2" id="POST_users_username"
+                            placeholder="Username" required>
+                        <input type="email" class="form-control form-control-sm mb-2" id="POST_users_email"
+                            placeholder="Email" required>
+                        <button type="submit" class="btn btn-sm btn-outline-teal w-100 fw-bold">Add User</button>
+                    </form>
+                    <form onsubmit="crudAction(event,'/api/users','PUT',['id','username','email'])"
+                        class="mb-4 border-top pt-3">
+                        <span class="badge badge-amber mb-2">UPDATE</span>
+                        <input type="number" class="form-control form-control-sm mb-2" id="PUT_users_id"
+                            placeholder="User ID" required>
+                        <input type="text" class="form-control form-control-sm mb-2" id="PUT_users_username"
+                            placeholder="New Username">
+                        <input type="email" class="form-control form-control-sm mb-2" id="PUT_users_email"
+                            placeholder="New Email">
+                        <button type="submit" class="btn btn-sm btn-outline-amber w-100 fw-bold">Update Details</button>
+                    </form>
+                    <form onsubmit="crudAction(event,'/api/users','DELETE',['id'])" class="border-top pt-3">
+                        <span class="badge badge-red mb-2">DELETE</span>
+                        <input type="number" class="form-control form-control-sm mb-2" id="DELETE_users_id"
+                            placeholder="User ID" required>
+                        <button type="submit" class="btn btn-sm btn-outline-red w-100 fw-bold">Delete User</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="col-md-4">
+                <div class="card p-3 h-100 card-products">
+                    <h5 class="fw-bold text-emerald mb-3">Products</h5>
+                    <form onsubmit="crudAction(event,'/api/products','POST',['name','price'])" class="mb-4">
+                        <span class="badge badge-emerald mb-2">CREATE</span>
+                        <input type="text" class="form-control form-control-sm mb-2" id="POST_products_name"
+                            placeholder="Product Name" required>
+                        <input type="number" step="0.01" class="form-control form-control-sm mb-2"
+                            id="POST_products_price" placeholder="Price" required>
+                        <button type="submit" class="btn btn-sm btn-outline-emerald w-100 fw-bold">Add Product</button>
+                    </form>
+                    <form onsubmit="crudAction(event,'/api/products','PUT',['id','price'])"
+                        class="mb-4 border-top pt-3">
+                        <span class="badge badge-amber mb-2">UPDATE</span>
+                        <input type="number" class="form-control form-control-sm mb-2" id="PUT_products_id"
+                            placeholder="Product ID" required>
+                        <input type="number" step="0.01" class="form-control form-control-sm mb-2"
+                            id="PUT_products_price" placeholder="New Price" required>
+                        <button type="submit" class="btn btn-sm btn-outline-amber w-100 fw-bold">Update Price</button>
+                    </form>
+                    <form onsubmit="crudAction(event,'/api/products','DELETE',['id'])" class="border-top pt-3">
+                        <span class="badge badge-red mb-2">DELETE</span>
+                        <input type="number" class="form-control form-control-sm mb-2" id="DELETE_products_id"
+                            placeholder="Product ID" required>
+                        <button type="submit" class="btn btn-sm btn-outline-red w-100 fw-bold">Delete Product</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div class="col-md-4">
+                <div class="card p-3 h-100 card-orders">
+                    <h5 class="fw-bold text-amber mb-3">Orders</h5>
+                    <form onsubmit="crudAction(event,'/api/orders','POST',['user_id','product_id','quantity'])">
+                        <span class="badge badge-info-dark mb-2">CREATE</span>
+                        <p class="small mb-2" style="color:var(--text-muted);">Place an order (deducts inventory).</p>
+                        <input type="number" class="form-control form-control-sm mb-2" id="POST_orders_user_id"
+                            placeholder="User ID" required>
+                        <input type="number" class="form-control form-control-sm mb-2" id="POST_orders_product_id"
+                            placeholder="Product ID" required>
+                        <input type="number" class="form-control form-control-sm mb-2" id="POST_orders_quantity"
+                            placeholder="Quantity" required>
+                        <button type="submit" class="btn btn-sm btn-outline-amber w-100 fw-bold">Place Order</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -112,41 +355,65 @@
 
     <script>
         async function fetchData(url, elementId) {
-            const resultElem = document.getElementById(elementId);
-            resultElem.innerText = 'Loading...';
+            const el = document.getElementById(elementId);
+            el.innerText = 'Loading...';
             try {
-                const response = await fetch(url);
-                const data = await response.json();
-
+                const res = await fetch(url);
+                const data = await res.json();
                 if (elementId === 'sql-results') {
-                    if (data.length === 0) {
-                        resultElem.innerText = "No rows found.";
-                        return;
-                    }
-
-                    // Format SQL data as table-like display
-                    const headers = Object.keys(data[0]);
-                    let tableText = headers.join(' | ') + '\n';
-                    tableText += headers.map(() => '---').join(' | ') + '\n';
-
-                    data.forEach(row => {
-                        const params = headers.map(h => {
-                            return typeof row[h] === 'object' ? JSON.stringify(row[h]) : row[h];
-                        });
-                        tableText += params.join(' | ') + '\n';
-                    });
-                    resultElem.innerText = tableText;
+                    if (!data.length) { el.innerText = 'No rows found.'; return; }
+                    const keys = Object.keys(data[0]);
+                    let txt = keys.join(' | ') + '\n' + keys.map(() => '---').join(' | ') + '\n';
+                    data.forEach(row => { txt += keys.map(k => typeof row[k] === 'object' ? JSON.stringify(row[k]) : row[k]).join(' | ') + '\n'; });
+                    el.innerText = txt;
                 } else {
-                    // Format NoSQL data as JSON documents
-                    let docsText = '';
-                    data.forEach(doc => {
-                        docsText += JSON.stringify(doc, null, 2) + '\n\n';
-                    });
-                    resultElem.innerText = docsText || 'No documents found.';
+                    el.innerText = data.map(d => JSON.stringify(d, null, 2)).join('\n\n') || 'No documents found.';
                 }
+            } catch (err) { el.innerText = 'Error: ' + err; }
+        }
 
-            } catch (error) {
-                resultElem.innerText = 'Error: ' + error;
+        async function crudAction(event, endpoint, method, fields) {
+            event.preventDefault();
+            const fb = document.getElementById('crudFeedback');
+            fb.style.display = 'block';
+            fb.className = 'mb-4 p-3 rounded text-center fw-bold shadow';
+            fb.style.background = '#1a1f2e'; fb.style.color = '#e2e8f0';
+            fb.innerText = '⏳ Processing...';
+
+            const name = endpoint.split('/').pop();
+            let body = {};
+            fields.forEach(f => { const el = document.getElementById(`${method}_${name}_${f}`); if (el?.value) body[f] = el.value; });
+
+            let url = endpoint;
+            if (method === 'PUT' || method === 'DELETE') {
+                if (!body.id) return;
+                url = `${endpoint}/${body.id}`;
+                delete body.id;
+            }
+            if (endpoint === '/api/orders' && method === 'POST') {
+                body = { user_id: body.user_id, items: [{ product_id: body.product_id, quantity: parseInt(body.quantity) }] };
+            }
+
+            const opts = { method };
+            if (method !== 'DELETE') { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(body); }
+
+            try {
+                const res = await fetch(url, opts);
+                let data = null;
+                const ct = res.headers.get('content-type');
+                if (res.status !== 204 && ct?.includes('application/json')) data = await res.json();
+
+                if (res.ok) {
+                    fb.style.background = 'rgba(52,211,153,0.15)'; fb.style.color = '#34d399';
+                    fb.innerText = `✅ [${method}] Success! Click Fetch buttons above to see changes.`;
+                    setTimeout(() => fb.style.display = 'none', 5000);
+                } else {
+                    fb.style.background = 'rgba(248,113,113,0.15)'; fb.style.color = '#f87171';
+                    fb.innerText = `❌ Error: ${data?.error || 'Operation failed'}`;
+                }
+            } catch (err) {
+                fb.style.background = 'rgba(248,113,113,0.15)'; fb.style.color = '#f87171';
+                fb.innerText = `❌ Network Error: ${err.message}`;
             }
         }
     </script>

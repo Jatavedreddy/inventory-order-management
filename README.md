@@ -52,7 +52,7 @@ graph TD
 
 ### Prerequisites
 - Docker and Docker Compose
-- Make sure ports `5000` (Flask), `3306` (MySQL), and `27017` (MongoDB) are available.
+- Make sure ports `5001` (Flask), `3306` (MySQL), and `27017` (MongoDB) are available.
 
 ### Run Containers
 1. Ensure the `.env` configuration file exists. You can copy the provided `.env.example` if applicable.
@@ -61,7 +61,7 @@ graph TD
 docker-compose build
 docker-compose up -d
 ```
-3. Visit `http://localhost:5000/` to access the Bootstrap frontend interface.
+3. Visit `http://localhost:5001/` to access the Bootstrap frontend interface.
 4. Interact with the application to generate logs and data.
 
 ### Testing Locally
